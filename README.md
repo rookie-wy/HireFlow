@@ -113,14 +113,17 @@ PythonProject2/
 ├── deploy/                      # 部署产物
 │   ├── docker-compose.yml       #   六服务编排（healthcheck + depends_on 顺序）
 │   ├── nginx.conf               #   前端站点配置（SPA 回退 + /api 反代 + SSE 不缓冲）
-│   └── RUNBOOK.md               #   运维手册（端口表/启停/排障/备份）
+│   ├── RUNBOOK.md               #   运维手册（端口表/启停/排障/备份）
+│   ├── dev_up.py                #   ⭐ 本机开发一键启动器（start/status/stop/restart/init）
+│   ├── dev_up.bat               #   Windows 入口（纯 ASCII；双击或 `deploy\dev_up.bat start`）
+│   └── mock_mcp.py              #   面试邀约用的 mock MCP（9000 邮件 / 9001 日历）
 ├── .env.example                 # 环境变量模板（含中文注释与安全提示）
 ├── .gitignore                   # 忽略规则：.env / 模型 / 依赖 / 日志 / 临时脚本
 │                                #   （旧单体 src/ 也已排除，见下）
 ├── .dockerignore                # 构建上下文裁剪（排除模型/venv/node_modules）
 ├── pyproject.toml / uv.lock     # 根级 uv 工程（Phase 早期脚本用）
 ├── progress.md                  # 进度日志 + 「落地级优化」总表与各项实测数据
-├── task_plan.md                 # 阶段计划、决策记录（D1–D7）、最终验收清单
+├── task_plan.md                 # 阶段计划、决策记录（D1–D8）、最终验收清单
 ├── findings.md                  # 旧系统缺口、关键事实、踩坑与解法（排障先看这个）
 ├── tmp/                         # 验证脚本与临时载荷（不进镜像）
 │   ├── e2e_verify.py            #   全链路端到端（建岗→上传→筛选→反馈→面试）
@@ -138,7 +141,42 @@ PythonProject2/
 
 ## 四、启动方式
 
-### 方式 A：本机开发模式（推荐日常开发，热重载友好）
+### 方式 A0：一键启动（本机开发推荐）
+
+`deploy/dev_up.py` 把「起容器 → 起 agent → 编译并起 backend → 起 frontend」串成一条命令，
+每一步都等到**就绪判据**成立才进下一步（agent 要等 BGE-M3 预热完、backend 要等 `/readyz` 三项全 ok），
+失败即停并打印修复建议。已在跑的服务自动复用，可反复执行。
+
+```bat
+deploy\dev_up.bat start        :: 一键启动全部（等价于 py -3 deploy\dev_up.py start）
+deploy\dev_up.bat status       :: 看容器 / 端口 / 健康 / PID
+deploy\dev_up.bat stop         :: 停掉应用服务（容器保留；--with-containers 连容器一起停）
+deploy\dev_up.bat restart --rebuild   :: 重启并强制重编 backend
+```
+
+**运行前你需要准备好的东西**（脚本会在「步骤 0/6 环境自检」里逐项检查，缺硬性项直接拒绝启动）：
+
+| # | 前置条件 | 检查方式 / 缺失时的补救 |
+|---|---|---|
+| 1 | **Windows 侧**执行（项目正式运行环境是 Windows，别在 WSL 里跑） | 脚本会在非 Windows 上给出警告 |
+| 2 | **Docker Desktop 已安装**（没开也没关系，脚本会尝试自动拉起并等待） | 自检报告「Docker 引擎可用」；手动打开后重试即可 |
+| 3 | **Go 1.24+ 在 PATH**（编译 backend） | `go version`；缺失 → 装 Go 并重启终端 |
+| 4 | **Node 20+ / npm 在 PATH**，且 `frontend/node_modules` 已装 | 缺失 → `cd frontend && npm install --registry=https://registry.npmmirror.com` |
+| 5 | **`agent/.venv` 可用**（含 uvicorn） | 缺失 → `cd agent && uv sync` |
+| 6 | **本地模型权重**：`agent/models/bge-m3` + `agent/models/bge-reranker-v2-m3`（约 6.5GB） | 缺了只警告，但首次调用会去 HuggingFace 下载（慢/可能 403） |
+| 7 | **`backend/.env` 与 `agent/.env`**（localhost 拓扑；两端 `AGENT_INTERNAL_KEY` 必须一致） | 缺失 → `deploy\dev_up.bat init` 生成；脚本会校验拓扑与密钥一致性 |
+| 8 | **端口空闲**：13306 / 6379 / 18001 / 8001 / 8080 / 3000 | 被**非本项目**进程占用时直接报错并给出查 PID 的命令 |
+
+> 首次拿到仓库时：`deploy\dev_up.bat init` → 填 `agent/.env` 的 `LLM_API_KEY` → `deploy\dev_up.bat start`。
+> 只想预演不产生副作用：`deploy\dev_up.bat start --dry-run`。
+>
+> 常用开关：`--no-frontend` / `--no-agent` / `--no-backend`（只起其中一部分）、`--no-containers`（不碰 Docker）、
+> `--no-mock`（不起 mock MCP）、`--loopback`（前端只监听本机，默认 0.0.0.0）、`--rebuild`（强制重编 backend）、
+> `--wait-agent 600`（模型预热慢时放宽等待上限）。
+>
+> 产物：服务日志 `logs/<服务>.log`、PID `run/<服务>.pid`、编排日志 `logs/dev_up.log`（三者均被 `.gitignore` 忽略）。
+
+### 方式 A：本机开发模式（手动逐步启动，热重载友好）
 
 开发端口与容器内端口不同，注意区分：**MySQL 13306、Chroma 18001**（宿主 3306 被本机 MySQL 占用）。
 
@@ -573,7 +611,7 @@ cp .env agent/.env                   # 至少要有 LLM_API_KEY / CHROMA_PORT=18
 
 - [`deploy/RUNBOOK.md`](deploy/RUNBOOK.md) — 运维手册：端口表、启停重建、日志、故障排查、备份与卷清理
 - [`progress.md`](progress.md) — 进度日志与「落地级优化」总表（每项含实测数据、设计理由、验证方式）
-- [`task_plan.md`](task_plan.md) — 阶段计划、决策记录（D1–D7）、优化项与最终验收清单
+- [`task_plan.md`](task_plan.md) — 阶段计划、决策记录（D1–D8）、优化项与最终验收清单
 - [`findings.md`](findings.md) — 旧系统缺口、关键事实、踩坑与解法（**排障优先看这个**）
 - [`.env.example`](.env.example) — 环境变量模板与安全提示
 - [`docs/REQUIREMENTS_V5.md`](docs/REQUIREMENTS_V5.md) — 需求与验收说明

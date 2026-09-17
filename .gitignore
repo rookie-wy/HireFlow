@@ -49,6 +49,7 @@ tmp/*.exe
 logs/
 logs-*.log
 *.log
+run/
 tmp/
 .pytest_cache/
 .mypy_cache/

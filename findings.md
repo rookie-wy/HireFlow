@@ -236,3 +236,16 @@ DEFAULT_RAG_TOP_K=30, RERANK_THRESHOLD=0.4, DEBATE_STD_THRESHOLD=15.0, DEBATE_MA
   岗位覆盖 > 会话覆盖 > 全局，并有测试钉死。
 - **并发任务不要用全局变量传会话配置**：用 `contextvars`（`apply_overrides`/`reset_overrides`），
   否则多岗位并发筛选会互相串味。
+
+## 一键启动脚本踩坑（2026-09-17，已修）
+- **vite dev 默认只监听 `::1`**：`http://127.0.0.1:3000` 直接 `WinError 10061 拒绝连接`，`http://localhost:3000` 正常
+  （`getaddrinfo('localhost')` 先返回 `::1`）。影响所有用 IPv4 写的健康探针/压测脚本 —— 一键脚本第一版就把
+  「前端已就绪」误判为失败。修法：探针走 `localhost` 优先 + 回退 `127.0.0.1`，`tcp_open` 同时试 IPv4/IPv6，
+  启动前端时显式 `--host 0.0.0.0`（与 README 方式 A 一致）。
+- **`.bat` 内容必须是纯 ASCII**：cmd.exe 按当前代码页**逐字节**读批处理文件，UTF-8 中文会被截断成
+  `'xxx' 不是内部或外部命令`（本轮实测：`'击或命令行都可用?REM' ...`）。即使开头写了 `chcp 65001` 也不救
+  —— 已缓冲的行仍按旧代码页解析。中文输出统一交给 `.py`（`sys.stdout.reconfigure(encoding="utf-8")`）。
+- **backend 的 `.env` 查找只认第一个命中的文件**（`.env` → `backend/.env`，命中即 `break`）：
+  在仓库根目录启动 backend 会读到**根目录 `.env`**（compose 拓扑 `mysql:3306` + `APP_ENV=production`），
+  宿主机解析不了 `mysql` 主机名 → 直接 Fatal 退出。一键脚本把「工作目录必须是 backend/」写成硬规则，
+  并在自检里显式检查 `DATABASE_URL` 的主机是不是 `localhost:13306`。

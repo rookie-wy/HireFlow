@@ -1,4 +1,4 @@
-# 任务计划：AI招聘Agent系统企业级重构（v4 → v5）
+# 任务计划：AI招聘Agent系统企业级重构
 
 ## 目标
 将现有 Python 单体简历筛选系统重构为企业级三服务架构：
@@ -15,6 +15,7 @@
 - D5: 稳定性维度新增规则型 StabilityAnalyzer（任期统计，零 LLM 成本），补齐 0.35/0.35/0.15/0.15 公式
 - D6: 异步筛选用 Go goroutine 工作池 + Redis 状态（不引入 Celery）
 - D7: 新代码放 backend/ agent/ frontend/ deploy/ docs/；旧 src/（v4 单体）仅在本地保留作参考，**不纳入新仓库**（已加 `/src/` 到 .gitignore，旧实现可从远端历史取回）
+- D8: 本机开发启动收敛到**单一入口** `deploy/dev_up.py`（+ `deploy/dev_up.bat`）：把「起容器 → 起 agent → 编译并起 backend → 起 frontend」串成一条命令，每步等到就绪判据成立才继续；踩过的环境坑（根目录 .env 拓扑、agent CHROMA_PORT、两端内部密钥不一致、端口被非本项目占用）固化为启动前自检项。原 `tmp/dev_stack.py` 只存在于被 gitignore 的 tmp/，新克隆拿不到，故容器编排逻辑内联进该脚本，并把 mock MCP 以 `deploy/mock_mcp.py` 纳入仓库（**故意不提供 9002 视觉检索**，避免 mock 相似度污染筛选结果）
 
 ## 阶段
 - [x] Phase 0: 规划 + v5.0 需求文档（docs/REQUIREMENTS_V5.md + 同步桌面文档）

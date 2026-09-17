@@ -464,3 +464,38 @@ backend 8080 / agent 8001 / chroma 18001 / mysql 13306 / redis 6379 / 前端 300
 
 
 
+
+
+## Session 2026-09-17：一键启动脚本（deploy/dev_up.py）+ 启动前自检
+
+### 交付物（3 个新文件，均已入库）
+| 文件 | 作用 |
+|------|------|
+| `deploy/dev_up.py` | 一键启动器：`start` / `status` / `stop` / `restart` / `init` 五个子命令，**纯标准库**（Python 3.9+ 可跑） |
+| `deploy/dev_up.bat` | Windows 入口：只负责找解释器并转发给 .py（双击可用）。**内容保持纯 ASCII** —— cmd.exe 按当前代码页按字节读 .bat，UTF-8 中文会被截断成 `'xxx' 不是内部或外部命令`（本轮实测踩到），中文输出一律由 .py 侧 UTF-8 打印 |
+| `deploy/mock_mcp.py` | 把原先只在 `tmp/`（被 gitignore）里的 mock MCP 纳入仓库：9000 邮件 / 9001 日历；**故意不提供 9002 视觉检索**，否则 mock 相似度会被 experts.py 当分数用，污染筛选结果 |
+
+### 为什么要做（问题不是"少个脚本"，而是新克隆跑不起来）
+- 原来启动要照 README 手敲 4 段命令，容器那步依赖 `tmp/dev_stack.py`，而 `tmp/` 不入库 → 别人克隆后**没有任何一键入口**，容器编排逻辑等于丢失
+- 本会话反复踩的 4 个环境坑（根目录 `.env` 的 compose 拓扑被 backend 误读、`agent/.env` 的 `CHROMA_PORT` 该用 18001、两端 `AGENT_INTERNAL_KEY` 不一致导致 401、端口被非本项目进程占用）**固化为启动前自检项**，不再靠人记
+
+### 关键设计
+1. **每步都有就绪判据**，不假设"拉起=成功"：容器=端口可连；agent=`/healthz` 的 `chroma=ok` 且 `embedder=true`（等 BGE-M3 预热完，避免首个上传吃冷启动）；backend=`/readyz` 的 mysql/redis/agent 三项全 ok；frontend=首页含标题
+2. **幂等**：已在跑且健康的服务直接复用；端口被**非本项目**进程占用则立刻报错并给出 `netstat -ano | findstr :port`
+3. **backend 编译按需**：缺 `server.exe` 或任一 `.go` 比 exe 新才 `go build`（默认 `GOPROXY=https://goproxy.cn,direct`），`--rebuild` 强制重编
+4. **进程管理**：`logs/<服务>.log` + `run/<服务>.pid`；`stop` 用 `taskkill /PID x /T /F` 杀整棵进程树（实测能带走 `cmd /c npm` 下的 node）；`--force` 按端口兜底；`run/` 已加入 .gitignore
+5. **安全**：只读 `.env` 做校验，**从不打印任何密钥明文**
+6. **`init` 子命令**：缺失时生成 localhost 拓扑的 `backend/.env` / `agent/.env`（随机 `AGENT_INTERNAL_KEY` + JWT 密钥，两端复用同一把），已存在则跳过、绝不覆盖
+7. **前端默认带 `--host 0.0.0.0`**：vite 默认只监听 `::1`，`127.0.0.1:3000` 直接拒连（本会话第二次踩到）；探针改为 localhost/127.0.0.1 双栈、`tcp_open` IPv4+IPv6 都试，只想本机访问用 `--loopback`
+
+### 实测（本机真实冷启动：Docker Desktop 已退出、四个服务全停）
+| 场景 | 结果 |
+|------|------|
+| 冷启动（含自动拉起 Docker Desktop + 编译 backend + 模型预热） | 步骤 0–4 全绿 → 引擎 29.4.3 就绪 → 三个容器由 `unless-stopped` 自动恢复 → agent 预热 **72s** 后 `embedder=true` → `go build` 成功 → `/readyz` 三项 ok；总耗时 **235s**（其中前端因下述 IPv6 缺陷判失败） |
+| 修复 IPv6 探针后 `stop` → `start` | **75s** 全绿、退出码 **0**（agent 预热降到 ~30s，后端二进制复用未重编） |
+| `status` | 三容器 running + 四服务健康（含 pid） |
+| 功能复验 | 前端 IPv4/localhost 均 200；经 vite 代理登录 `company_a/hr_admin` **200**；直连 backend 登录 200；mock 邮件/日历返回 `{"result":{"email_id":"email_1"}}` / `{"result":{"event_id":"event_1"}}` |
+
+### 本轮修掉的真实缺陷
+- **vite dev 只监听 `::1`** → 一键脚本的健康探针（`127.0.0.1:3000`）永远失败，把整套启动判成失败。修复：探针双栈 + 前端默认 `--host 0.0.0.0`
+- **.bat 里的 UTF-8 中文被 cmd.exe 撕碎**（`'击或命令行都可用?REM' 不是内部或外部命令`）→ .bat 改纯 ASCII，中文只从 .py 输出
