@@ -101,7 +101,11 @@ export default function Interview() {
       const r = await api.interviewSend(v.job_id, v.candidate_id, draft, selectedTime)
       setSendResult(r as Record<string, string>)
       setStep(2)
-      notifySuccess('面试邀请已发送（邮件必达，日历尽力而为）')
+      if (r.mode === 'mock') {
+        notifyWarning('已模拟发送（未配置 SMTP，收件人不会收到真实邮件）')
+      } else {
+        notifySuccess('面试邀请已发送（邮件必达，日历尽力而为）')
+      }
     } catch {
       // 拦截器已提示
     } finally {
@@ -220,7 +224,7 @@ export default function Interview() {
                   onChange={(e) => setDraft({ ...draft, body: e.target.value })}
                 />
                 <div>
-                  <Typography.Text type="secondary">发送时间段：</Typography.Text>
+                  <Typography.Text type="secondary">确认面试时间段（用于创建日历邀请）：</Typography.Text>
                   <Radio.Group
                     value={selectedTime}
                     onChange={(e) => setSelectedTime(e.target.value)}
@@ -237,9 +241,15 @@ export default function Interview() {
                 </div>
                 {sendResult && (
                   <Alert
-                    type="success"
+                    type={sendResult.mode === 'smtp' ? 'success' : 'warning'}
                     showIcon
-                    message={`发送状态：${sendResult.status ?? 'sent'}`}
+                    message={
+                      sendResult.mode === 'smtp'
+                        ? `发送状态：${sendResult.status ?? 'sent'}（SMTP 真实发送）`
+                        : sendResult.mode === 'mock'
+                          ? `发送状态：${sendResult.status ?? 'sent'}（模拟发送，未配置 SMTP）`
+                          : `发送状态：${sendResult.status ?? 'sent'}`
+                    }
                     description={
                       <Space direction="vertical" size={2}>
                         {sendResult.email_id && <Typography.Text>邮件 ID：{sendResult.email_id}</Typography.Text>}

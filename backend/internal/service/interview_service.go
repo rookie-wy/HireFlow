@@ -90,6 +90,11 @@ func (s *InterviewService) Send(ctx context.Context, tenantID, userID, jobID, ca
 		guard.Release(context.WithoutCancel(ctx))
 		return nil, err
 	}
+	// 模拟发送（邮件 MCP 未配置 SMTP，仅记录）不算真实送达，立即释放幂等锁，
+	// 允许配置好 SMTP 后向同一候选人重发；真实发送仍保留 24h 防重复。
+	if sent["mode"] == "mock" {
+		guard.Release(context.WithoutCancel(ctx))
+	}
 
 	_ = s.repos.Interaction().Insert(&model.InteractionLog{
 		ID: uuid.NewString(), TenantID: tenantID,

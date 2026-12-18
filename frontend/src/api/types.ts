@@ -298,6 +298,8 @@ export interface InterviewSendResult {
   status: string
   email_id?: string
   calendar_event_id?: string
+  /** smtp=真实发送；mock=邮件 MCP 未配置 SMTP 仅记录；空=未知 */
+  mode?: string
   [k: string]: string | undefined
 }
 
