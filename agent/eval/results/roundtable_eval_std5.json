@@ -1,0 +1,701 @@
+{
+  "meta": {
+    "dataset": {
+      "version": 1,
+      "name": "hireflow-roundtable-eval-v1",
+      "description": "圆桌精筛协议评测集：2 个岗位 × 5 份虚构简历（人名/公司/经历均为构造）。expected_order 为作者按 JD 人工给出的期望排序，仅用于回归与协议观测，不代表真实 HR 标注。",
+      "label_note": "expected_order 由作者依据 JD 硬性要求与简历证据标注；不是真实招聘数据。"
+    },
+    "generated_at": "2026-12-18T02:44:44+00:00",
+    "llm_model": "deepseek-chat",
+    "debate": {
+      "std_threshold": 5.0,
+      "max_rounds": 2,
+      "score_delta": 3.0,
+      "devils_advocate_threshold": 80.0
+    }
+  },
+  "summary": {
+    "candidates": 10,
+    "triggered": 2,
+    "trigger_rate": 0.2,
+    "mean_initial_std_triggered": 7.54,
+    "mean_final_std_triggered": 7.07,
+    "mean_rounds_triggered": 2.0,
+    "convergence_dist": {
+      "max_rounds": 1,
+      "converged": 1
+    },
+    "rounds_dist": {
+      "2": 2
+    },
+    "devil_advocate_used": 0,
+    "expert_turns": 12,
+    "revise_turns": 1,
+    "revise_rate": 0.0833,
+    "mean_abs_delta_revised": 6.0,
+    "mean_abs_agent_delta_triggered": 1.0,
+    "ranking": [
+      {
+        "job_id": "job_be_go",
+        "title": "高级后端工程师（Go）",
+        "n": 5,
+        "predicted_order": [
+          "be_go_04",
+          "be_go_01",
+          "be_go_02",
+          "be_go_05",
+          "be_go_03"
+        ],
+        "expected_order": [
+          "be_go_01",
+          "be_go_02",
+          "be_go_04",
+          "be_go_03",
+          "be_go_05"
+        ],
+        "hit@1": 0.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.8175
+      },
+      {
+        "job_id": "job_tech_lead",
+        "title": "技术团队负责人（管理岗）",
+        "n": 5,
+        "predicted_order": [
+          "tl_01",
+          "tl_02",
+          "tl_04",
+          "tl_05",
+          "tl_03"
+        ],
+        "expected_order": [
+          "tl_01",
+          "tl_02",
+          "tl_04",
+          "tl_03",
+          "tl_05"
+        ],
+        "hit@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0
+      }
+    ],
+    "ranking_mean_ndcg@3": 0.909,
+    "ranking_mean_recall@3": 1.0,
+    "ranking_hit@1_rate": 0.5,
+    "totals": {
+      "llm_calls": 52,
+      "tokens_prompt": 27401,
+      "tokens_completion": 6122,
+      "cost_usd": 0.014132,
+      "elapsed_seconds": 33.47
+    }
+  },
+  "jobs": [
+    {
+      "job": {
+        "job_id": "job_be_go",
+        "title": "高级后端工程师（Go）",
+        "n": 5,
+        "predicted_order": [
+          "be_go_04",
+          "be_go_01",
+          "be_go_02",
+          "be_go_05",
+          "be_go_03"
+        ],
+        "expected_order": [
+          "be_go_01",
+          "be_go_02",
+          "be_go_04",
+          "be_go_03",
+          "be_go_05"
+        ],
+        "hit@1": 0.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.8175
+      },
+      "rows": [
+        {
+          "candidate_id": "be_go_01",
+          "overall_score": 84.4,
+          "triggered": true,
+          "initial_std": 7.54,
+          "final_std": 6.6,
+          "rounds": 2,
+          "convergence": "max_rounds",
+          "devil_advocate_used": false,
+          "expert_turns": 6,
+          "revise_turns": 1,
+          "revise_rate": 0.1667,
+          "mean_abs_delta_revised": 6.0,
+          "mean_abs_agent_delta": 2.0,
+          "recommendation_chars": 89,
+          "turns": [
+            {
+              "round": 1,
+              "agent": "interviewer",
+              "stance": "maintain",
+              "score": 88.0,
+              "score_delta": 0.0,
+              "content": "技术证据强且可量化，维持 88；文化适配证据缺失，仅作风险提示不扣主分。"
+            },
+            {
+              "round": 1,
+              "agent": "skill_evaluator",
+              "stance": "maintain",
+              "score": 88.0,
+              "score_delta": 0.0,
+              "content": "证据指向硬核系统能力与规模化影响，culture_fit 偏低属软性维度，不足以拉低技术评估。"
+            },
+            {
+              "round": 1,
+              "agent": "culture_fit",
+              "stance": "maintain",
+              "score": 72.0,
+              "score_delta": 0.0,
+              "content": "技术成果突出但仅单一证据，缺乏协作与价值观行为佐证，文化契合度维持72分。"
+            },
+            {
+              "round": 2,
+              "agent": "interviewer",
+              "stance": "revise",
+              "score": 82.0,
+              "score_delta": -6.0,
+              "content": "技术证据强但文化契合证据薄弱，综合下调至82分。"
+            },
+            {
+              "round": 2,
+              "agent": "skill_evaluator",
+              "stance": "maintain",
+              "score": 88.0,
+              "score_delta": 0.0,
+              "content": "证据与我的判断一致；culture_fit 偏低属协作/文化维度，不构成技术能力降分依据。"
+            },
+            {
+              "round": 2,
+              "agent": "culture_fit",
+              "stance": "maintain",
+              "score": 72.0,
+              "score_delta": 0.0,
+              "content": "技术证据强但属能力维度，文化适配证据仍缺失，维持72分。"
+            }
+          ]
+        },
+        {
+          "candidate_id": "be_go_02",
+          "overall_score": 77.2,
+          "triggered": false,
+          "initial_std": 2.83,
+          "final_std": 2.83,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 99,
+          "turns": []
+        },
+        {
+          "candidate_id": "be_go_03",
+          "overall_score": 47.5,
+          "triggered": true,
+          "initial_std": 7.54,
+          "final_std": 7.54,
+          "rounds": 2,
+          "convergence": "converged",
+          "devil_advocate_used": false,
+          "expert_turns": 6,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 86,
+          "turns": [
+            {
+              "round": 1,
+              "agent": "interviewer",
+              "stance": "maintain",
+              "score": 42.0,
+              "score_delta": 0.0,
+              "content": "证据仍指向初级CRUD水平，culture_fit的抖音订单履约描述与skill_evaluator的创业公司经历矛盾，需核实，暂维持42分。"
+            },
+            {
+              "round": 1,
+              "agent": "skill_evaluator",
+              "stance": "maintain",
+              "score": 42.0,
+              "score_delta": 0.0,
+              "content": "经验约1年，与5年以上要求差距显著；CRUD接口与单测属初级交付，不足以支撑更高分。"
+            },
+            {
+              "round": 1,
+              "agent": "culture_fit",
+              "stance": "maintain",
+              "score": 58.0,
+              "score_delta": 0.0,
+              "content": "经验与岗位要求差距大，但创业环境适应性与成长意愿尚可，维持 58 分。"
+            },
+            {
+              "round": 2,
+              "agent": "interviewer",
+              "stance": "maintain",
+              "score": 42.0,
+              "score_delta": 0.0,
+              "content": "两份证据均指向初级执行层，无高并发与架构设计证据，维持42分。"
+            },
+            {
+              "round": 2,
+              "agent": "skill_evaluator",
+              "stance": "maintain",
+              "score": 42.0,
+              "score_delta": 0.0,
+              "content": "经验约1年，远低于5年门槛；CRUD与单测属初级水平，维持42分。"
+            },
+            {
+              "round": 2,
+              "agent": "culture_fit",
+              "stance": "maintain",
+              "score": 58.0,
+              "score_delta": 0.0,
+              "content": "经验与岗位硬性要求差距大，但创业公司小团队协作与学习意愿可部分弥补，维持 58 分。"
+            }
+          ]
+        },
+        {
+          "candidate_id": "be_go_04",
+          "overall_score": 84.7,
+          "triggered": false,
+          "initial_std": 4.32,
+          "final_std": 4.32,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 69,
+          "turns": []
+        },
+        {
+          "candidate_id": "be_go_05",
+          "overall_score": 61.2,
+          "triggered": false,
+          "initial_std": 2.83,
+          "final_std": 2.83,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 73,
+          "turns": []
+        }
+      ],
+      "usage": {
+        "llm_calls": 32,
+        "tokens_prompt": 15085,
+        "tokens_completion": 3835,
+        "cost_usd": 0.008291,
+        "elapsed_seconds": 24.59
+      }
+    },
+    {
+      "job": {
+        "job_id": "job_tech_lead",
+        "title": "技术团队负责人（管理岗）",
+        "n": 5,
+        "predicted_order": [
+          "tl_01",
+          "tl_02",
+          "tl_04",
+          "tl_05",
+          "tl_03"
+        ],
+        "expected_order": [
+          "tl_01",
+          "tl_02",
+          "tl_04",
+          "tl_03",
+          "tl_05"
+        ],
+        "hit@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0
+      },
+      "rows": [
+        {
+          "candidate_id": "tl_01",
+          "overall_score": 87.5,
+          "triggered": false,
+          "initial_std": 2.83,
+          "final_std": 2.83,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 84,
+          "turns": []
+        },
+        {
+          "candidate_id": "tl_02",
+          "overall_score": 75.0,
+          "triggered": false,
+          "initial_std": 2.83,
+          "final_std": 2.83,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 87,
+          "turns": []
+        },
+        {
+          "candidate_id": "tl_03",
+          "overall_score": 63.0,
+          "triggered": false,
+          "initial_std": 1.89,
+          "final_std": 1.89,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 73,
+          "turns": []
+        },
+        {
+          "candidate_id": "tl_04",
+          "overall_score": 72.2,
+          "triggered": false,
+          "initial_std": 1.89,
+          "final_std": 1.89,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 72,
+          "turns": []
+        },
+        {
+          "candidate_id": "tl_05",
+          "overall_score": 68.7,
+          "triggered": false,
+          "initial_std": 4.11,
+          "final_std": 4.11,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 85,
+          "turns": []
+        }
+      ],
+      "usage": {
+        "llm_calls": 20,
+        "tokens_prompt": 12316,
+        "tokens_completion": 2287,
+        "cost_usd": 0.005841,
+        "elapsed_seconds": 8.86
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "be_go_01",
+      "overall_score": 84.4,
+      "triggered": true,
+      "initial_std": 7.54,
+      "final_std": 6.6,
+      "rounds": 2,
+      "convergence": "max_rounds",
+      "devil_advocate_used": false,
+      "expert_turns": 6,
+      "revise_turns": 1,
+      "revise_rate": 0.1667,
+      "mean_abs_delta_revised": 6.0,
+      "mean_abs_agent_delta": 2.0,
+      "recommendation_chars": 89,
+      "turns": [
+        {
+          "round": 1,
+          "agent": "interviewer",
+          "stance": "maintain",
+          "score": 88.0,
+          "score_delta": 0.0,
+          "content": "技术证据强且可量化，维持 88；文化适配证据缺失，仅作风险提示不扣主分。"
+        },
+        {
+          "round": 1,
+          "agent": "skill_evaluator",
+          "stance": "maintain",
+          "score": 88.0,
+          "score_delta": 0.0,
+          "content": "证据指向硬核系统能力与规模化影响，culture_fit 偏低属软性维度，不足以拉低技术评估。"
+        },
+        {
+          "round": 1,
+          "agent": "culture_fit",
+          "stance": "maintain",
+          "score": 72.0,
+          "score_delta": 0.0,
+          "content": "技术成果突出但仅单一证据，缺乏协作与价值观行为佐证，文化契合度维持72分。"
+        },
+        {
+          "round": 2,
+          "agent": "interviewer",
+          "stance": "revise",
+          "score": 82.0,
+          "score_delta": -6.0,
+          "content": "技术证据强但文化契合证据薄弱，综合下调至82分。"
+        },
+        {
+          "round": 2,
+          "agent": "skill_evaluator",
+          "stance": "maintain",
+          "score": 88.0,
+          "score_delta": 0.0,
+          "content": "证据与我的判断一致；culture_fit 偏低属协作/文化维度，不构成技术能力降分依据。"
+        },
+        {
+          "round": 2,
+          "agent": "culture_fit",
+          "stance": "maintain",
+          "score": 72.0,
+          "score_delta": 0.0,
+          "content": "技术证据强但属能力维度，文化适配证据仍缺失，维持72分。"
+        }
+      ]
+    },
+    {
+      "candidate_id": "be_go_02",
+      "overall_score": 77.2,
+      "triggered": false,
+      "initial_std": 2.83,
+      "final_std": 2.83,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 99,
+      "turns": []
+    },
+    {
+      "candidate_id": "be_go_03",
+      "overall_score": 47.5,
+      "triggered": true,
+      "initial_std": 7.54,
+      "final_std": 7.54,
+      "rounds": 2,
+      "convergence": "converged",
+      "devil_advocate_used": false,
+      "expert_turns": 6,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 86,
+      "turns": [
+        {
+          "round": 1,
+          "agent": "interviewer",
+          "stance": "maintain",
+          "score": 42.0,
+          "score_delta": 0.0,
+          "content": "证据仍指向初级CRUD水平，culture_fit的抖音订单履约描述与skill_evaluator的创业公司经历矛盾，需核实，暂维持42分。"
+        },
+        {
+          "round": 1,
+          "agent": "skill_evaluator",
+          "stance": "maintain",
+          "score": 42.0,
+          "score_delta": 0.0,
+          "content": "经验约1年，与5年以上要求差距显著；CRUD接口与单测属初级交付，不足以支撑更高分。"
+        },
+        {
+          "round": 1,
+          "agent": "culture_fit",
+          "stance": "maintain",
+          "score": 58.0,
+          "score_delta": 0.0,
+          "content": "经验与岗位要求差距大，但创业环境适应性与成长意愿尚可，维持 58 分。"
+        },
+        {
+          "round": 2,
+          "agent": "interviewer",
+          "stance": "maintain",
+          "score": 42.0,
+          "score_delta": 0.0,
+          "content": "两份证据均指向初级执行层，无高并发与架构设计证据，维持42分。"
+        },
+        {
+          "round": 2,
+          "agent": "skill_evaluator",
+          "stance": "maintain",
+          "score": 42.0,
+          "score_delta": 0.0,
+          "content": "经验约1年，远低于5年门槛；CRUD与单测属初级水平，维持42分。"
+        },
+        {
+          "round": 2,
+          "agent": "culture_fit",
+          "stance": "maintain",
+          "score": 58.0,
+          "score_delta": 0.0,
+          "content": "经验与岗位硬性要求差距大，但创业公司小团队协作与学习意愿可部分弥补，维持 58 分。"
+        }
+      ]
+    },
+    {
+      "candidate_id": "be_go_04",
+      "overall_score": 84.7,
+      "triggered": false,
+      "initial_std": 4.32,
+      "final_std": 4.32,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 69,
+      "turns": []
+    },
+    {
+      "candidate_id": "be_go_05",
+      "overall_score": 61.2,
+      "triggered": false,
+      "initial_std": 2.83,
+      "final_std": 2.83,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 73,
+      "turns": []
+    },
+    {
+      "candidate_id": "tl_01",
+      "overall_score": 87.5,
+      "triggered": false,
+      "initial_std": 2.83,
+      "final_std": 2.83,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 84,
+      "turns": []
+    },
+    {
+      "candidate_id": "tl_02",
+      "overall_score": 75.0,
+      "triggered": false,
+      "initial_std": 2.83,
+      "final_std": 2.83,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 87,
+      "turns": []
+    },
+    {
+      "candidate_id": "tl_03",
+      "overall_score": 63.0,
+      "triggered": false,
+      "initial_std": 1.89,
+      "final_std": 1.89,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 73,
+      "turns": []
+    },
+    {
+      "candidate_id": "tl_04",
+      "overall_score": 72.2,
+      "triggered": false,
+      "initial_std": 1.89,
+      "final_std": 1.89,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 72,
+      "turns": []
+    },
+    {
+      "candidate_id": "tl_05",
+      "overall_score": 68.7,
+      "triggered": false,
+      "initial_std": 4.11,
+      "final_std": 4.11,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 85,
+      "turns": []
+    }
+  ]
+}

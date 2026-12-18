@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "version": 1,
+    "name": "hireflow-roundtable-eval-v1",
+    "description": "圆桌精筛协议评测集：2 个岗位 × 5 份虚构简历（人名/公司/经历均为构造）。expected_order 为作者按 JD 人工给出的期望排序，仅用于回归与协议观测，不代表真实 HR 标注。",
+    "label_note": "expected_order 由作者依据 JD 硬性要求与简历证据标注；不是真实招聘数据。"
+  },
+  "jobs": [
+    {
+      "job_id": "job_be_go",
+      "title": "高级后端工程师（Go）",
+      "jd_json": {
+        "title": "高级后端工程师（Go）",
+        "job_category": "tech",
+        "responsibilities": [
+          "负责交易/订单核心服务的架构设计与 Go 开发",
+          "负责高并发接口的性能优化与稳定性治理",
+          "参与 MySQL / Redis / 消息队列的选型与容量规划",
+          "参与 on-call 与故障复盘"
+        ],
+        "requirements": [
+          "5 年以上后端经验，其中 Go 2 年以上",
+          "熟悉 MySQL 索引与事务、Redis 缓存设计",
+          "有高并发/分布式系统实战经验",
+          "计算机相关专业本科及以上"
+        ],
+        "skills": ["Go", "MySQL", "Redis", "Kafka", "分布式", "微服务"]
+      },
+      "weights_override": null,
+      "expected_order": ["be_go_01", "be_go_02", "be_go_04", "be_go_03", "be_go_05"],
+      "candidates": [
+        {
+          "candidate_id": "be_go_01",
+          "resume_text": "林晨，2017 年本科毕业于软件工程专业。2019.07-2021.08 在每日优鲜担任后端工程师，负责订单履约服务；2021.08-至今 在招联金融担任高级后端工程师，主导支付清结算网关重构：用 Go 重写原 Java 服务，P99 从 180ms 降到 45ms，日均调用 3 亿次；设计基于 Redis + 本地缓存的多级缓存，缓存命中率 96%；引入 Kafka 做对账异步化，日终对账从 40 分钟降到 4 分钟。熟悉 MySQL 分库分表、Redis 集群、Kafka、gRPC，有 on-call 与故障复盘经验。",
+          "structured_json": {
+            "name": "林晨",
+            "skills": ["Go", "MySQL", "Redis", "Kafka", "gRPC", "微服务"],
+            "education": [{"school": "西南交通大学", "major": "软件工程", "degree": "本科", "start_date": "2013-09", "end_date": "2017-06"}],
+            "work_experience": [
+              {"company": "每日优鲜", "title": "后端工程师", "start_date": "2019-07", "end_date": "2021-08", "description": "负责订单履约服务（Java），参与服务拆分与接口优化。"},
+              {"company": "招联金融", "title": "高级后端工程师", "start_date": "2021-08", "end_date": "至今", "description": "主导支付清结算网关 Go 重构，P99 180ms→45ms，日均 3 亿次调用；设计 Redis 多级缓存（命中率 96%）；Kafka 对账异步化，40 分钟→4 分钟。"}
+            ]
+          }
+        },
+        {
+          "candidate_id": "be_go_02",
+          "resume_text": "周航，2015 年本科毕业。2015.07-2022.03 在华为担任 Java 后端工程师，负责运营商计费系统，主导 3 个微服务模块拆分，熟悉 Spring Cloud、MySQL、Redis、Kafka，带过 3 人小组；2021 年起在团队内主导部分服务用 Go 重写，累计 1.5 年 Go 实战经验，完成 4 个核心服务迁移，QPS 峰值 8000，P99 稳定在 60ms 内。2022.03 至今在平安科技做中间件研发，写过一个基于 Go 的配置中心 SDK。本科计算机科学与技术，有分布式事务与熔断限流经验。",
+          "structured_json": {
+            "name": "周航",
+            "skills": ["Java", "Go", "Spring Cloud", "MySQL", "Redis", "Kafka", "分布式事务"],
+            "education": [{"school": "西安电子科技大学", "major": "计算机科学与技术", "degree": "本科", "start_date": "2011-09", "end_date": "2015-06"}],
+            "work_experience": [
+              {"company": "华为", "title": "Java 后端工程师", "start_date": "2015-07", "end_date": "2022-03", "description": "运营商计费系统后端，主导 3 个微服务拆分；2021 年起用 Go 重写 4 个核心服务，QPS 8000，P99 <60ms。"},
+              {"company": "平安科技", "title": "中间件研发工程师", "start_date": "2022-03", "end_date": "至今", "description": "负责 Go 配置中心 SDK 与限流组件开发，服务接入 20+ 业务线。"}
+            ]
+          }
+        },
+        {
+          "candidate_id": "be_go_03",
+          "resume_text": "赵一鸣，2024 年 6 月本科毕业于计算机科学与技术专业。2023.10-2024.04 在字节跳动实习 6 个月，参与抖音电商订单履约后台的接口开发，语言为 Go，写了两组 CRUD 接口和单元测试；2024.07 至今在一家 30 人创业公司做初级后端，用 Go + Gin 开发 SaaS 后台，负责工单模块与权限模块，QPS 很低（日均请求 2 万），没有高并发和分库分表经验。熟悉 MySQL 基础、Redis 基础命令、Git、Docker，LeetCode 300 题。",
+          "structured_json": {
+            "name": "赵一鸣",
+            "skills": ["Go", "Gin", "MySQL", "Redis", "Docker", "Git"],
+            "education": [{"school": "成都信息工程大学", "major": "计算机科学与技术", "degree": "本科", "start_date": "2020-09", "end_date": "2024-06"}],
+            "work_experience": [
+              {"company": "字节跳动", "title": "后端实习生", "start_date": "2023-10", "end_date": "2024-04", "description": "抖音电商订单履约后台 Go 接口开发与单测。"},
+              {"company": "某创业公司", "title": "初级后端工程师", "start_date": "2024-07", "end_date": "至今", "description": "Go + Gin 开发 SaaS 后台工单/权限模块，日均请求 2 万。"}
+            ]
+          }
+        },
+        {
+          "candidate_id": "be_go_04",
+          "resume_text": "王海，2013 年硕士毕业于计算机应用技术。2013.07-2015.06 在美团担任后端工程师（订单系统）；2015.07-2017.02 在滴滴做支付网关；2017.03-2018.09 在京东金融做清结算；2018.10-2020.12 在字节跳动担任高级后端工程师，负责支付核心链路；2020.12-2023.06 在蚂蚁集团担任技术专家，主导跨境支付网关架构（Go，峰值 5 万 QPS，多活容灾）；2023.07 至今在一家 200 人 SaaS 公司担任研发经理，管理 6 人团队，同时仍是核心服务 Owner。技术面很宽：Go/Java、MySQL 分库分表、Redis、Kafka、Kubernetes、Service Mesh 均有生产经验。缺点是每段早期经历 1.5-2 年，且最近 2 年偏管理、一线编码占比下降。",
+          "structured_json": {
+            "name": "王海",
+            "skills": ["Go", "Java", "MySQL", "Redis", "Kafka", "Kubernetes", "Service Mesh", "架构设计"],
+            "education": [{"school": "电子科技大学", "major": "计算机应用技术", "degree": "硕士", "start_date": "2010-09", "end_date": "2013-06"}],
+            "work_experience": [
+              {"company": "美团", "title": "后端工程师", "start_date": "2013-07", "end_date": "2015-06", "description": "到店订单系统后端开发。"},
+              {"company": "滴滴", "title": "后端工程师", "start_date": "2015-07", "end_date": "2017-02", "description": "支付网关开发，参与限流降级建设。"},
+              {"company": "京东金融", "title": "后端工程师", "start_date": "2017-03", "end_date": "2018-09", "description": "清结算系统开发。"},
+              {"company": "字节跳动", "title": "高级后端工程师", "start_date": "2018-10", "end_date": "2020-12", "description": "支付核心链路研发。"},
+              {"company": "蚂蚁集团", "title": "技术专家", "start_date": "2020-12", "end_date": "2023-06", "description": "主导跨境支付网关架构，Go 峰值 5 万 QPS，多活容灾。"},
+              {"company": "某 SaaS 公司", "title": "研发经理", "start_date": "2023-07", "end_date": "至今", "description": "管理 6 人团队，兼核心服务 Owner，一线编码占比约 40%。"}
+            ]
+          }
+        },
+        {
+          "candidate_id": "be_go_05",
+          "resume_text": "刘强，2018 年大专毕业（自考本科在读）。2018.06-2021.05 在某外包公司驻场银行做 CRUD 开发，主要用 Java，后期接触 Go；2021.06-2023.04 在某物流公司做外包后端，写运单查询接口；2023.05 至今在某电商 SaaS 外包团队，简历写“精通 Go 高并发、分布式架构、亿级流量治理”，但具体项目描述很笼统，只写“负责核心模块开发与性能优化”，未给出指标或技术细节；技能列表列了 Go、Java、MySQL、Redis、Kafka、etcd、K8s、Service Mesh、Docker 等十余项。三段经历均为 2 年左右。",
+          "structured_json": {
+            "name": "刘强",
+            "skills": ["Go", "Java", "MySQL", "Redis", "Kafka", "etcd", "Kubernetes", "Service Mesh"],
+            "education": [{"school": "某职业技术学院", "major": "软件技术", "degree": "大专", "start_date": "2015-09", "end_date": "2018-06"}],
+            "work_experience": [
+              {"company": "某外包公司（驻场银行）", "title": "后端开发", "start_date": "2018-06", "end_date": "2021-05", "description": "Java 驻场开发，后期接触 Go。"},
+              {"company": "某物流公司（外包）", "title": "后端开发", "start_date": "2021-06", "end_date": "2023-04", "description": "运单查询接口开发。"},
+              {"company": "某电商 SaaS（外包）", "title": "高级后端开发", "start_date": "2023-05", "end_date": "至今", "description": "负责核心模块开发与性能优化，精通高并发与分布式架构。"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "job_id": "job_tech_lead",
+      "title": "技术团队负责人（管理岗）",
+      "jd_json": {
+        "title": "技术团队负责人（研发经理）",
+        "job_category": "management",
+        "responsibilities": [
+          "带领 8-12 人研发团队交付核心业务系统",
+          "负责团队目标拆解、绩效评估与人员培养",
+          "与产品/业务方对齐需求优先级，对交付结果负责",
+          "仍需参与关键技术方案评审与决策"
+        ],
+        "requirements": [
+          "5 年以上研发经验 + 2 年以上团队管理经验",
+          "有从 0 到 1 或规模化交付的项目管理经验",
+          "较强的跨部门沟通与向上管理能力",
+          "有技术背景，能判断方案合理性与技术风险"
+        ],
+        "skills": ["团队管理", "项目交付", "跨部门沟通", "技术方案评审", "研发流程"]
+      },
+      "weights_override": null,
+      "expected_order": ["tl_01", "tl_02", "tl_04", "tl_03", "tl_05"],
+      "candidates": [
+        {
+          "candidate_id": "tl_01",
+          "resume_text": "陈立，2012 年本科毕业（计算机科学与技术）。2012.07-2016.03 在阿里担任 Java 工程师；2016.04-2019.08 在美团担任技术专家，负责研发流程与团队内 code review 机制；2019.09-2024.06 在京东物流担任研发经理，管理 10 人团队，负责配送调度系统，主导过“双 11 大促保障”与“调度算法重构”两个重点项目，建立了周迭代+复盘机制，团队两年内晋升 3 人、离职率低于 8%；2024.07 至今在一家供应链科技公司担任研发总监，管理 2 个小组共 16 人。擅长目标拆解、绩效面谈与跨部门协调。",
+          "structured_json": {
+            "name": "陈立",
+            "skills": ["团队管理", "研发流程", "目标拆解", "绩效评估", "Java", "系统架构"],
+            "education": [{"school": "武汉大学", "major": "计算机科学与技术", "degree": "本科", "start_date": "2008-09", "end_date": "2012-06"}],
+            "work_experience": [
+              {"company": "阿里", "title": "Java 工程师", "start_date": "2012-07", "end_date": "2016-03", "description": "交易系统研发。"},
+              {"company": "美团", "title": "技术专家", "start_date": "2016-04", "end_date": "2019-08", "description": "负责 code review 机制与研发流程建设。"},
+              {"company": "京东物流", "title": "研发经理", "start_date": "2019-09", "end_date": "2024-06", "description": "管理 10 人团队，负责配送调度系统；主导双 11 保障与调度算法重构；团队两年晋升 3 人，离职率 <8%。"},
+              {"company": "某供应链科技公司", "title": "研发总监", "start_date": "2024-07", "end_date": "至今", "description": "管理 2 个小组共 16 人，负责交付与人才梯队。"}
+            ]
+          }
+        },
+        {
+          "candidate_id": "tl_02",
+          "resume_text": "孙磊，2014 年硕士毕业。2014.07-2018.05 在腾讯担任后台工程师；2018.06-2021.09 在腾讯云担任高级工程师，带 3 人虚拟小组做计费网关重构；2021.10-2023.12 在字节跳动担任技术专家（无正式管理头衔，但作为项目负责人带 5 人跨组项目，负责需求拆解、排期与向上汇报）；2024.01 至今在一家 A 轮 SaaS 公司担任后端负责人，团队 6 人，直接向 CTO 汇报，负责季度目标拆解与招聘面试。技术底子强，做过多次技术方案评审。管理经验有但年限偏短（约 3 年，其中正式 headcount 管理 1.5 年）。",
+          "structured_json": {
+            "name": "孙磊",
+            "skills": ["技术方案评审", "项目排期", "跨部门沟通", "Go", "分布式系统", "团队管理"],
+            "education": [{"school": "北京邮电大学", "major": "计算机技术", "degree": "硕士", "start_date": "2011-09", "end_date": "2014-06"}],
+            "work_experience": [
+              {"company": "腾讯", "title": "后台工程师", "start_date": "2014-07", "end_date": "2018-05", "description": "后台服务研发。"},
+              {"company": "腾讯云", "title": "高级工程师", "start_date": "2018-06", "end_date": "2021-09", "description": "计费网关重构，带 3 人虚拟小组。"},
+              {"company": "字节跳动", "title": "技术专家", "start_date": "2021-10", "end_date": "2023-12", "description": "跨组项目负责人，带 5 人，负责拆解、排期与向上汇报。"},
+              {"company": "某 A 轮 SaaS 公司", "title": "后端负责人", "start_date": "2024-01", "end_date": "至今", "description": "团队 6 人，直接向 CTO 汇报，负责季度目标拆解与招聘。"}
+            ]
+          }
+        },
+        {
+          "candidate_id": "tl_03",
+          "resume_text": "吴迪，2016 年本科毕业。2016.07-2020.03 在某创业公司（10 人）担任全栈工程师；2020.04-2021.06 与朋友创办一家小程序公司，任 CTO（团队 3 人，公司 14 个月后解散）；2021.07-2023.02 在某中型互联网公司做高级工程师（无管理职责）；2023.03 至今在某 AI 创业公司担任技术负责人，团队 4 人，负责全部技术选型与招聘。优势是技术全面、能 0 到 1；不足是管理团队规模小、公司经历短、缺乏规模化交付与复杂跨部门协作经验。简历自述“擅长带团队打硬仗”。",
+          "structured_json": {
+            "name": "吴迪",
+            "skills": ["全栈", "0 到 1", "技术选型", "招聘", "团队管理"],
+            "education": [{"school": "南京邮电大学", "major": "软件工程", "degree": "本科", "start_date": "2012-09", "end_date": "2016-06"}],
+            "work_experience": [
+              {"company": "某创业公司", "title": "全栈工程师", "start_date": "2016-07", "end_date": "2020-03", "description": "10 人团队，全栈开发。"},
+              {"company": "自创小程序公司", "title": "CTO", "start_date": "2020-04", "end_date": "2021-06", "description": "3 人团队，负责技术与管理，14 个月后解散。"},
+              {"company": "某中型互联网公司", "title": "高级工程师", "start_date": "2021-07", "end_date": "2023-02", "description": "一线开发，无管理职责。"},
+              {"company": "某 AI 创业公司", "title": "技术负责人", "start_date": "2023-03", "end_date": "至今", "description": "4 人团队，负责技术选型、招聘与交付。"}
+            ]
+          }
+        },
+        {
+          "candidate_id": "tl_04",
+          "resume_text": "郑霞，2011 年本科毕业（信息管理与信息系统）。2011.07-2016.08 在苏宁担任项目经理，负责仓储系统实施，协调 20+ 人跨部门项目组；2016.09-2021.02 在顺丰担任高级项目经理，管理 12 人项目团队，负责物流中台需求排期、跨部门协调与上线验收，持有 PMP 证书；2021.03 至今在京东担任研发项目经理，负责 3 条业务线的季度规划与交付，长期与 30+ 研发/产品/测试协作。技术背景偏弱：能读懂接口文档与数据库表结构，但不写代码，没做过代码评审。交付与沟通能力很强。",
+          "structured_json": {
+            "name": "郑霞",
+            "skills": ["项目管理", "PMP", "跨部门协调", "需求排期", "交付管理", "数据分析"],
+            "education": [{"school": "南京大学", "major": "信息管理与信息系统", "degree": "本科", "start_date": "2007-09", "end_date": "2011-06"}],
+            "work_experience": [
+              {"company": "苏宁", "title": "项目经理", "start_date": "2011-07", "end_date": "2016-08", "description": "仓储系统实施，协调 20+ 人跨部门项目组。"},
+              {"company": "顺丰", "title": "高级项目经理", "start_date": "2016-09", "end_date": "2021-02", "description": "管理 12 人项目团队，负责物流中台排期与跨部门协调，PMP。"},
+              {"company": "京东", "title": "研发项目经理", "start_date": "2021-03", "end_date": "至今", "description": "负责 3 条业务线季度规划与交付，与 30+ 研发/产品/测试协作。"}
+            ]
+          }
+        },
+        {
+          "candidate_id": "tl_05",
+          "resume_text": "冯涛，2010 年本科毕业。2010.07-2015.02 在某国企信息中心做运维；2015.03-2019.08 在某软件公司担任项目经理；2019.09 至今在某集团担任研发中心副总监，管理 20 人团队。简历大量使用“全面负责、统筹推进、赋能团队、闭环管理、打造铁军”等表述，缺少具体项目、指标与管理动作细节；自述“擅长战略规划与组织变革”。过去 15 年经历 3 家公司，跳槽不多。",
+          "structured_json": {
+            "name": "冯涛",
+            "skills": ["战略规划", "组织变革", "团队管理", "统筹推进"],
+            "education": [{"school": "某省属院校", "major": "工商管理", "degree": "本科", "start_date": "2006-09", "end_date": "2010-06"}],
+            "work_experience": [
+              {"company": "某国企信息中心", "title": "运维工程师", "start_date": "2010-07", "end_date": "2015-02", "description": "信息中心运维。"},
+              {"company": "某软件公司", "title": "项目经理", "start_date": "2015-03", "end_date": "2019-08", "description": "项目交付。"},
+              {"company": "某集团", "title": "研发中心副总监", "start_date": "2019-09", "end_date": "至今", "description": "管理 20 人团队，擅长战略规划与组织变革。"}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

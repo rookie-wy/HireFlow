@@ -1,0 +1,570 @@
+{
+  "meta": {
+    "dataset": {
+      "version": 1,
+      "name": "hireflow-roundtable-eval-v1",
+      "description": "圆桌精筛协议评测集：2 个岗位 × 5 份虚构简历（人名/公司/经历均为构造）。expected_order 为作者按 JD 人工给出的期望排序，仅用于回归与协议观测，不代表真实 HR 标注。",
+      "label_note": "expected_order 由作者依据 JD 硬性要求与简历证据标注；不是真实招聘数据。"
+    },
+    "generated_at": "2026-12-18T02:45:19+00:00",
+    "llm_model": "deepseek-chat",
+    "debate": {
+      "std_threshold": 5.0,
+      "max_rounds": 2,
+      "score_delta": 3.0,
+      "devils_advocate_threshold": 70.0
+    }
+  },
+  "summary": {
+    "candidates": 10,
+    "triggered": 1,
+    "trigger_rate": 0.1,
+    "mean_initial_std_triggered": 7.54,
+    "mean_final_std_triggered": 4.71,
+    "mean_rounds_triggered": 1.0,
+    "convergence_dist": {
+      "converged": 1
+    },
+    "rounds_dist": {
+      "1": 1
+    },
+    "devil_advocate_used": 1,
+    "expert_turns": 3,
+    "revise_turns": 2,
+    "revise_rate": 0.6667,
+    "mean_abs_delta_revised": 6.0,
+    "mean_abs_agent_delta_triggered": 4.0,
+    "ranking": [
+      {
+        "job_id": "job_be_go",
+        "title": "高级后端工程师（Go）",
+        "n": 5,
+        "predicted_order": [
+          "be_go_04",
+          "be_go_01",
+          "be_go_02",
+          "be_go_05",
+          "be_go_03"
+        ],
+        "expected_order": [
+          "be_go_01",
+          "be_go_02",
+          "be_go_04",
+          "be_go_03",
+          "be_go_05"
+        ],
+        "hit@1": 0.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.8175
+      },
+      {
+        "job_id": "job_tech_lead",
+        "title": "技术团队负责人（管理岗）",
+        "n": 5,
+        "predicted_order": [
+          "tl_01",
+          "tl_02",
+          "tl_04",
+          "tl_05",
+          "tl_03"
+        ],
+        "expected_order": [
+          "tl_01",
+          "tl_02",
+          "tl_04",
+          "tl_03",
+          "tl_05"
+        ],
+        "hit@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0
+      }
+    ],
+    "ranking_mean_ndcg@3": 0.909,
+    "ranking_mean_recall@3": 1.0,
+    "ranking_hit@1_rate": 0.5,
+    "totals": {
+      "llm_calls": 44,
+      "tokens_prompt": 25807,
+      "tokens_completion": 5056,
+      "cost_usd": 0.012529,
+      "elapsed_seconds": 27.7
+    }
+  },
+  "jobs": [
+    {
+      "job": {
+        "job_id": "job_be_go",
+        "title": "高级后端工程师（Go）",
+        "n": 5,
+        "predicted_order": [
+          "be_go_04",
+          "be_go_01",
+          "be_go_02",
+          "be_go_05",
+          "be_go_03"
+        ],
+        "expected_order": [
+          "be_go_01",
+          "be_go_02",
+          "be_go_04",
+          "be_go_03",
+          "be_go_05"
+        ],
+        "hit@1": 0.0,
+        "recall@3": 1.0,
+        "ndcg@3": 0.8175
+      },
+      "rows": [
+        {
+          "candidate_id": "be_go_01",
+          "overall_score": 82.2,
+          "triggered": true,
+          "initial_std": 7.54,
+          "final_std": 4.71,
+          "rounds": 1,
+          "convergence": "converged",
+          "devil_advocate_used": true,
+          "expert_turns": 3,
+          "revise_turns": 2,
+          "revise_rate": 0.6667,
+          "mean_abs_delta_revised": 6.0,
+          "mean_abs_agent_delta": 4.0,
+          "recommendation_chars": 86,
+          "turns": [
+            {
+              "round": 0,
+              "agent": "devils_advocate",
+              "stance": "advocate",
+              "score": null,
+              "score_delta": null,
+              "content": "Go 经历仅 2021-08 至今约 4 年，但订单核心业务经历全在 Java 阶段，Go 迁移多为网关改造，缺乏订单/交易核心的 Go 架构设计实证。"
+            },
+            {
+              "round": 1,
+              "agent": "interviewer",
+              "stance": "revise",
+              "score": 82.0,
+              "score_delta": -6.0,
+              "content": "质疑成立：Go 实证偏网关层，缺订单交易核心架构设计，下调至82。"
+            },
+            {
+              "round": 1,
+              "agent": "skill_evaluator",
+              "stance": "revise",
+              "score": 82.0,
+              "score_delta": -6.0,
+              "content": "质疑成立：Go 深度与核心架构实证不足，下调 6 分至 82，保留高影响证据。"
+            },
+            {
+              "round": 1,
+              "agent": "culture_fit",
+              "stance": "maintain",
+              "score": 72.0,
+              "score_delta": 0.0,
+              "content": "质疑成立但属技术深度维度；文化契合看协作与价值观，证据未变，维持72分。"
+            }
+          ]
+        },
+        {
+          "candidate_id": "be_go_02",
+          "overall_score": 77.1,
+          "triggered": false,
+          "initial_std": 2.83,
+          "final_std": 2.83,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 80,
+          "turns": []
+        },
+        {
+          "candidate_id": "be_go_03",
+          "overall_score": 46.7,
+          "triggered": false,
+          "initial_std": 4.71,
+          "final_std": 4.71,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 82,
+          "turns": []
+        },
+        {
+          "candidate_id": "be_go_04",
+          "overall_score": 84.7,
+          "triggered": false,
+          "initial_std": 4.32,
+          "final_std": 4.32,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 81,
+          "turns": []
+        },
+        {
+          "candidate_id": "be_go_05",
+          "overall_score": 61.3,
+          "triggered": false,
+          "initial_std": 2.83,
+          "final_std": 2.83,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 74,
+          "turns": []
+        }
+      ],
+      "usage": {
+        "llm_calls": 24,
+        "tokens_prompt": 13491,
+        "tokens_completion": 2786,
+        "cost_usd": 0.006707,
+        "elapsed_seconds": 17.66
+      }
+    },
+    {
+      "job": {
+        "job_id": "job_tech_lead",
+        "title": "技术团队负责人（管理岗）",
+        "n": 5,
+        "predicted_order": [
+          "tl_01",
+          "tl_02",
+          "tl_04",
+          "tl_05",
+          "tl_03"
+        ],
+        "expected_order": [
+          "tl_01",
+          "tl_02",
+          "tl_04",
+          "tl_03",
+          "tl_05"
+        ],
+        "hit@1": 1.0,
+        "recall@3": 1.0,
+        "ndcg@3": 1.0
+      },
+      "rows": [
+        {
+          "candidate_id": "tl_01",
+          "overall_score": 86.8,
+          "triggered": false,
+          "initial_std": 2.49,
+          "final_std": 2.49,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 84,
+          "turns": []
+        },
+        {
+          "candidate_id": "tl_02",
+          "overall_score": 74.9,
+          "triggered": false,
+          "initial_std": 2.83,
+          "final_std": 2.83,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 64,
+          "turns": []
+        },
+        {
+          "candidate_id": "tl_03",
+          "overall_score": 63.0,
+          "triggered": false,
+          "initial_std": 1.89,
+          "final_std": 1.89,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 74,
+          "turns": []
+        },
+        {
+          "candidate_id": "tl_04",
+          "overall_score": 72.2,
+          "triggered": false,
+          "initial_std": 1.89,
+          "final_std": 1.89,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 85,
+          "turns": []
+        },
+        {
+          "candidate_id": "tl_05",
+          "overall_score": 68.7,
+          "triggered": false,
+          "initial_std": 4.11,
+          "final_std": 4.11,
+          "rounds": 0,
+          "convergence": "consensus",
+          "devil_advocate_used": false,
+          "expert_turns": 0,
+          "revise_turns": 0,
+          "revise_rate": 0.0,
+          "mean_abs_delta_revised": 0.0,
+          "mean_abs_agent_delta": 0.0,
+          "recommendation_chars": 96,
+          "turns": []
+        }
+      ],
+      "usage": {
+        "llm_calls": 20,
+        "tokens_prompt": 12316,
+        "tokens_completion": 2270,
+        "cost_usd": 0.005822,
+        "elapsed_seconds": 10.03
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "be_go_01",
+      "overall_score": 82.2,
+      "triggered": true,
+      "initial_std": 7.54,
+      "final_std": 4.71,
+      "rounds": 1,
+      "convergence": "converged",
+      "devil_advocate_used": true,
+      "expert_turns": 3,
+      "revise_turns": 2,
+      "revise_rate": 0.6667,
+      "mean_abs_delta_revised": 6.0,
+      "mean_abs_agent_delta": 4.0,
+      "recommendation_chars": 86,
+      "turns": [
+        {
+          "round": 0,
+          "agent": "devils_advocate",
+          "stance": "advocate",
+          "score": null,
+          "score_delta": null,
+          "content": "Go 经历仅 2021-08 至今约 4 年，但订单核心业务经历全在 Java 阶段，Go 迁移多为网关改造，缺乏订单/交易核心的 Go 架构设计实证。"
+        },
+        {
+          "round": 1,
+          "agent": "interviewer",
+          "stance": "revise",
+          "score": 82.0,
+          "score_delta": -6.0,
+          "content": "质疑成立：Go 实证偏网关层，缺订单交易核心架构设计，下调至82。"
+        },
+        {
+          "round": 1,
+          "agent": "skill_evaluator",
+          "stance": "revise",
+          "score": 82.0,
+          "score_delta": -6.0,
+          "content": "质疑成立：Go 深度与核心架构实证不足，下调 6 分至 82，保留高影响证据。"
+        },
+        {
+          "round": 1,
+          "agent": "culture_fit",
+          "stance": "maintain",
+          "score": 72.0,
+          "score_delta": 0.0,
+          "content": "质疑成立但属技术深度维度；文化契合看协作与价值观，证据未变，维持72分。"
+        }
+      ]
+    },
+    {
+      "candidate_id": "be_go_02",
+      "overall_score": 77.1,
+      "triggered": false,
+      "initial_std": 2.83,
+      "final_std": 2.83,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 80,
+      "turns": []
+    },
+    {
+      "candidate_id": "be_go_03",
+      "overall_score": 46.7,
+      "triggered": false,
+      "initial_std": 4.71,
+      "final_std": 4.71,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 82,
+      "turns": []
+    },
+    {
+      "candidate_id": "be_go_04",
+      "overall_score": 84.7,
+      "triggered": false,
+      "initial_std": 4.32,
+      "final_std": 4.32,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 81,
+      "turns": []
+    },
+    {
+      "candidate_id": "be_go_05",
+      "overall_score": 61.3,
+      "triggered": false,
+      "initial_std": 2.83,
+      "final_std": 2.83,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 74,
+      "turns": []
+    },
+    {
+      "candidate_id": "tl_01",
+      "overall_score": 86.8,
+      "triggered": false,
+      "initial_std": 2.49,
+      "final_std": 2.49,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 84,
+      "turns": []
+    },
+    {
+      "candidate_id": "tl_02",
+      "overall_score": 74.9,
+      "triggered": false,
+      "initial_std": 2.83,
+      "final_std": 2.83,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 64,
+      "turns": []
+    },
+    {
+      "candidate_id": "tl_03",
+      "overall_score": 63.0,
+      "triggered": false,
+      "initial_std": 1.89,
+      "final_std": 1.89,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 74,
+      "turns": []
+    },
+    {
+      "candidate_id": "tl_04",
+      "overall_score": 72.2,
+      "triggered": false,
+      "initial_std": 1.89,
+      "final_std": 1.89,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 85,
+      "turns": []
+    },
+    {
+      "candidate_id": "tl_05",
+      "overall_score": 68.7,
+      "triggered": false,
+      "initial_std": 4.11,
+      "final_std": 4.11,
+      "rounds": 0,
+      "convergence": "consensus",
+      "devil_advocate_used": false,
+      "expert_turns": 0,
+      "revise_turns": 0,
+      "revise_rate": 0.0,
+      "mean_abs_delta_revised": 0.0,
+      "mean_abs_agent_delta": 0.0,
+      "recommendation_chars": 96,
+      "turns": []
+    }
+  ]
+}
