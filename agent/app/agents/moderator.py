@@ -8,6 +8,8 @@
 """
 from __future__ import annotations
 
+import asyncio
+import json
 import statistics
 from typing import Dict, List, Optional, Tuple
 
@@ -163,7 +165,8 @@ class ModeratorAgent:
             devil_note=devil_note,
         )}]
         try:
-            data, usage = client.chat_json(messages, temperature=0.2, max_tokens=400)
+            # 同步 LLM 调用丢线程，避免阻塞事件循环（与 engine.py 的既定模式一致）
+            data, usage = await asyncio.to_thread(client.chat_json, messages, temperature=0.2, max_tokens=400)
         except Exception as exc:  # noqa: BLE001
             log.warning("discuss turn failed for %s: %s", own.agent, exc)
             return own.model_copy(update={"round": round_no}), None
@@ -196,7 +199,6 @@ class ModeratorAgent:
 
     async def _devil_advocate(self, jd: dict, candidate: dict, mean: float) -> Tuple[str, Optional[LLMResponse]]:
         client = get_llm_client()
-        import json
 
         messages = [{"role": "user", "content": DEVIL_ADVOCATE_PROMPT.format(
             mean=mean,
@@ -204,7 +206,7 @@ class ModeratorAgent:
             candidate=json.dumps(candidate.get("structured_json") or {}, ensure_ascii=False)[:1200],
         )}]
         try:
-            data, usage = client.chat_json(messages, temperature=0.6, max_tokens=300)
+            data, usage = await asyncio.to_thread(client.chat_json, messages, temperature=0.6, max_tokens=300)
             return str(data.get("argument") or ""), usage
         except Exception as exc:  # noqa: BLE001
             log.warning("devil advocate failed: %s", exc)
@@ -246,7 +248,7 @@ class ModeratorAgent:
             overall=overall, experts=experts, evidence=evidence,
         )}]
         try:
-            data, usage = client.chat_json(messages, temperature=0.3, max_tokens=200)
+            data, usage = await asyncio.to_thread(client.chat_json, messages, temperature=0.3, max_tokens=200)
             return str(data.get("recommendation") or "").strip(), usage
         except Exception as exc:  # noqa: BLE001
             log.warning("recommendation generation failed: %s", exc)

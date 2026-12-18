@@ -131,7 +131,7 @@ async def _run_screening_inner(payload: dict) -> AsyncIterator[str]:
         # HyDE 改写（1 次 LLM）+ 查询向量（1 次嵌入）跨批次共享，避免每批重复计算
         hyde_text = query
         if enable_hyde:
-            rewritten, u = first._hyde_rewrite(query)
+            rewritten, u = await asyncio.to_thread(first._hyde_rewrite, query)
             if u is not None:
                 usages.append(_usage_dict(u))
                 yield _dump({"type": "cost", "usage": _usage_dict(u)})
@@ -141,7 +141,7 @@ async def _run_screening_inner(payload: dict) -> AsyncIterator[str]:
         try:
             from app.infra.embedding_client import embed_texts
 
-            vecs = embed_texts([hyde_text])
+            vecs = await asyncio.to_thread(embed_texts, [hyde_text])
             query_vec = vecs[0] if vecs else None
         except Exception as exc:  # noqa: BLE001 稠密检索不可用时降级为 BM25
             log.warning("query embedding failed, dense retrieval disabled: %s", exc)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends
 
+from app.core.errors import BadRequestError
 from app.core.security import require_internal_key
 from app.services.interview import scheduler
 
@@ -34,17 +35,13 @@ async def interview_reply_intent(payload: dict):
 @router.post("/interview/send")
 async def interview_send(payload: dict):
     """MCP 发送邮件 + 日历（backend 已做幂等）。"""
-    from app.services.interview.scheduler import InterviewDraft
-
-    draft = InterviewDraft(
+    draft = scheduler.InterviewDraft(
         subject=str(payload.get("subject") or ""),
         body=str(payload.get("body") or ""),
         proposed_times=[str(t) for t in (payload.get("proposed_times") or [])],
         candidate_email=str(payload.get("candidate_email") or ""),
     )
     if not draft.candidate_email:
-        from app.core.errors import BadRequestError
-
         raise BadRequestError("candidate_email 必填")
     result = await scheduler.send_interview(
         draft, job_title=str(payload.get("job_title") or ""),

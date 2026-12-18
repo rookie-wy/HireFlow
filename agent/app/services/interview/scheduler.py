@@ -1,11 +1,12 @@
 """面试调度 AI 能力：邀请草稿生成、回复意图分析、MCP 发送编排。"""
 from __future__ import annotations
 
+import asyncio
 from typing import Optional
 
 from pydantic import BaseModel, Field
 
-from app.core.errors import BadRequestError, LLMError, UpstreamError, get_logger
+from app.core.errors import BadRequestError, UpstreamError, get_logger
 from app.infra.llm_client import LLMResponse, get_llm_client
 from app.infra.mcp_client import calendar_client, email_client
 from app.infra.pii import mask_pii
@@ -46,6 +47,8 @@ class SendResult(BaseModel):
     status: str = "sent"
     email_id: str = ""
     calendar_event_id: str = ""
+    # smtp=真实发送；mock=邮件 MCP 未配置 SMTP 仅记录（前端明示，backend 据此释放幂等锁允许重发）
+    mode: str = ""
 
 
 async def generate_draft(
@@ -58,10 +61,9 @@ async def generate_draft(
         job_title=job_title, candidate_name=candidate_name or "候选人",
         proposed_times="；".join(proposed_times),
     )}]
-    try:
-        data, usage = client.chat_json(messages, temperature=0.4, max_tokens=500)
-    except LLMError:
-        raise
+    # chat_json 是同步阻塞调用（OpenAI SDK），必须丢进线程，否则最长 60s×3 次重试期间
+    # 整个 agent 事件循环无响应（/interview/send 等所有请求都被卡住）
+    data, usage = await asyncio.to_thread(client.chat_json, messages, temperature=0.4, max_tokens=500)
     draft = InterviewDraft(
         subject=str(data.get("subject") or f"面试邀请：{job_title}"),
         body=mask_pii(str(data.get("body") or "")),
@@ -76,10 +78,7 @@ async def analyze_reply(reply_body: str) -> tuple[dict, Optional[LLMResponse]]:
         raise BadRequestError("reply_body 不能为空")
     client = get_llm_client()
     messages = [{"role": "user", "content": REPLY_PROMPT.format(reply_body=mask_pii(reply_body[:2000]))}]
-    try:
-        data, usage = client.chat_json(messages, temperature=0.1, max_tokens=300)
-    except LLMError:
-        raise
+    data, usage = await asyncio.to_thread(client.chat_json, messages, temperature=0.1, max_tokens=300)
     intent = str(data.get("intent") or "other")
     if intent not in ("accept", "propose_new_time", "decline", "other"):
         intent = "other"
@@ -102,8 +101,10 @@ async def send_interview(
         "to": draft.candidate_email, "subject": draft.subject, "body": draft.body,
     })
     if not isinstance(email_result, dict) or email_result.get("error"):
-        raise UpstreamError(f"邮件发送失败: {email_result.get('error', 'unknown')}")
-    email_id = str((email_result.get("result") or {}).get("email_id") or "")
+        raise UpstreamError(f"邮件发送失败: {(email_result or {}).get('error', 'unknown')}")
+    email_info = email_result.get("result") or {}
+    email_id = str(email_info.get("email_id") or "")
+    mode = str(email_info.get("mode") or "")
 
     event_id = ""
     start = selected_time or (draft.proposed_times[0] if draft.proposed_times else "")
@@ -119,4 +120,4 @@ async def send_interview(
         else:
             log.warning("calendar create failed: %s", cal_result)
 
-    return SendResult(status="sent", email_id=email_id, calendar_event_id=event_id)
+    return SendResult(status="sent", email_id=email_id, calendar_event_id=event_id, mode=mode)

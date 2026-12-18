@@ -20,7 +20,10 @@ _MAX_UPLOAD = 20 * 1024 * 1024
 @router.post("/parse/jd")
 async def parse_jd_endpoint(payload: dict):
     """JD 文本 → 结构化 JobDescription。"""
-    parsed = parse_jd(str(payload.get("jd_text") or ""), str(payload.get("language") or "zh"))
+    # parse_jd 内含同步 LLM 调用，丢线程避免阻塞事件循环（与 /parse/resume 同策略）
+    parsed = await asyncio.to_thread(
+        parse_jd, str(payload.get("jd_text") or ""), str(payload.get("language") or "zh")
+    )
     return {
         "title": parsed.title,
         "hard_requirements": parsed.hard_requirements,

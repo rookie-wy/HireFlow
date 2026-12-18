@@ -29,16 +29,17 @@ class MCPToolClient:
             return {"error": str(exc), "result": None}
 
 
-def email_client(base_url_override: Optional[str] = None) -> MCPToolClient:
+def email_client(base_url_override: Optional[str] = None, timeout: float = 20.0) -> MCPToolClient:
+    """邮件工具客户端：真实 SMTP 发送含 TLS 握手与服务器排队，5s 默认超时不够。"""
     from app.core.config import get_settings
 
-    return MCPToolClient(base_url_override or get_settings().mcp_email_url)
+    return MCPToolClient(base_url_override or get_settings().mcp_email_url, timeout=timeout)
 
 
-def calendar_client(base_url_override: Optional[str] = None) -> MCPToolClient:
+def calendar_client(base_url_override: Optional[str] = None, timeout: float = 10.0) -> MCPToolClient:
     from app.core.config import get_settings
 
-    return MCPToolClient(base_url_override or get_settings().mcp_calendar_url)
+    return MCPToolClient(base_url_override or get_settings().mcp_calendar_url, timeout=timeout)
 
 
 def visual_client() -> MCPToolClient:

@@ -969,7 +969,14 @@ def cmd_init(args) -> int:
             "LLM_MODEL=deepseek-chat\n"
             "CHROMA_HOST=localhost\n"
             f"CHROMA_PORT={CHROMA_PORT}\n"
-            f"AGENT_INTERNAL_KEY={key}\n",
+            f"AGENT_INTERNAL_KEY={key}\n"
+            "\n"
+            "# 面试邮件真实发送（不配置则邮件 MCP 走模拟模式：仅记录，收件人收不到）\n"
+            "# SMTP_HOST=smtp.qq.com\n"
+            "# SMTP_PORT=465\n"
+            "# SMTP_USER=xxx@qq.com\n"
+            "# SMTP_PASSWORD=xxxx        # QQ/163 用授权码，不是登录密码\n"
+            "# SMTP_FROM=xxx@qq.com\n",
             encoding="utf-8")
         good(f"已生成 {ag_path.relative_to(ROOT)}")
 
